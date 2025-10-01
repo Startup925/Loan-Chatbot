@@ -115,10 +115,10 @@ FAQ_DATA = [
         "tags": ["bounce charges", "insufficient funds", "emi bounce"]
     },
     {
-        "question": "What is loan foreclosure process?",
-        "answer": "Foreclosure allows paying off entire loan early. Charges and processes vary by lender. Analyze your financial situation before foreclosure as charges may apply. Contact lender for specific foreclosure terms.",
+        "question": "What are foreclosure/prepayment charges?",
+        "answer": "Prepayment charges vary by lender: ABFL (4% if within 12 months, else NIL), Axis Bank (3% foreclosure), Bajaj Finserv (Zero foreclosure charges). Most other lenders have specific foreclosure terms. Check your loan agreement or contact your lender for exact charges.",
         "category": "foreclosure",
-        "tags": ["foreclosure", "prepayment", "early closure", "charges"]
+        "tags": ["foreclosure", "prepayment", "early closure", "charges", "abfl", "axis", "bajaj"]
     },
     {
         "question": "What is cooling off period?",
