@@ -145,6 +145,12 @@ FAQ_DATA = [
         "tags": ["rejection", "declined", "credit score", "reapplication"]
     },
     {
+        "question": "What is Annual Percentage Rate (APR)?",
+        "answer": "APR is the annualized credit cost including interest rate and processing fees. It gives you the total cost of borrowing. Interest rate is just the amount over principal, while APR includes all charges.",
+        "category": "interest",
+        "tags": ["apr", "annual percentage rate", "interest", "processing fees", "total cost"]
+    },
+    {
         "question": "What is broken period interest?",
         "answer": "Broken period interest is charged on time gap between loan disbursement date and first EMI date. Amount displayed during loan application if applicable. Varies by lender terms.",
         "category": "interest",
