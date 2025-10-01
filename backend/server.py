@@ -104,9 +104,9 @@ FAQ_DATA = [
     },
     {
         "question": "What are late payment charges?",
-        "answer": "Late payment charges vary by lender: Tata Capital (3% monthly + GST), IIFL (2% monthly + GST), DMI (2.5% monthly + GST), HDFC (18% p.a + GST). Delayed payments affect credit rating.",
+        "answer": "Late payment charges by lender: Tata Capital (3% monthly + GST), IIFL (2% monthly + GST), DMI (2.5% monthly + GST), HDFC (18% p.a + GST), Axis (8% p.a above applicable rate). Late payments impact your credit score.",
         "category": "charges",
-        "tags": ["late payment", "charges", "penalty", "credit rating"]
+        "tags": ["late payment", "charges", "penalty", "credit rating", "monthly", "annual"]
     },
     {
         "question": "What are EMI bounce charges?",
