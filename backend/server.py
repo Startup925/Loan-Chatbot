@@ -110,9 +110,9 @@ FAQ_DATA = [
     },
     {
         "question": "What are EMI bounce charges?",
-        "answer": "Bounce charges for insufficient funds: Tata Capital (Rs 600 + GST), IIFL (Rs 500 + GST), DMI (Rs 500 + GST), HDFC (Rs 450 + GST), Axis (Rs 339 + GST). Some lenders don't charge bounce fees.",
+        "answer": "EMI bounce charges (when payment fails due to insufficient funds): Tata Capital (₹600 + GST), IIFL (₹500 + GST), DMI (₹500 + GST), HDFC (₹450 + GST), Axis (₹339 + GST). KreditBee and CASHe don't charge bounce fees.",
         "category": "charges",
-        "tags": ["bounce charges", "insufficient funds", "emi bounce"]
+        "tags": ["bounce charges", "insufficient funds", "emi bounce", "tata capital", "iifl", "dmi", "hdfc", "axis"]
     },
     {
         "question": "What are foreclosure/prepayment charges?",
