@@ -438,6 +438,11 @@ async def get_chat_history(session_id: str, limit: int = 50):
             {"session_id": session_id}
         ).sort("timestamp", 1).limit(limit).to_list(length=None)
         
+        # Convert ObjectId to string for JSON serialization
+        for message in messages:
+            if "_id" in message:
+                message["_id"] = str(message["_id"])
+        
         return {"messages": messages, "session_id": session_id}
     except Exception as e:
         logger.error(f"History fetch error: {str(e)}")
