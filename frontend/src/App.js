@@ -20,6 +20,7 @@ function App() {
   const [isLoading, setIsLoading] = useState(false);
   const [sessionId] = useState(() => `session_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`);
   const [isTyping, setIsTyping] = useState(false);
+  const [showChat, setShowChat] = useState(false);
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
 
@@ -33,20 +34,10 @@ function App() {
 
   useEffect(() => {
     // Load chat history on component mount
-    loadChatHistory();
-    
-    // Add initial welcome message if no history
-    if (messages.length === 0) {
-      const welcomeMessage = {
-        id: 'welcome_' + Date.now(),
-        sender: 'bot',
-        message: "Hello! I'm your Personal Loan Assistant. I can help you with loan applications, eligibility criteria, EMI calculations, document requirements, and more. How can I assist you today?",
-        timestamp: new Date().toISOString(),
-        sources: ['Welcome Message']
-      };
-      setMessages([welcomeMessage]);
+    if (showChat && messages.length === 0) {
+      loadChatHistory();
     }
-  }, []);
+  }, [showChat]);
 
   const loadChatHistory = async () => {
     try {
@@ -66,14 +57,13 @@ function App() {
     }
   };
 
-  const sendMessage = async (e) => {
-    e.preventDefault();
-    if (!inputMessage.trim() || isLoading) return;
+  const sendMessage = async (messageText) => {
+    if (!messageText.trim() || isLoading) return;
 
     const userMessage = {
       id: 'user_' + Date.now(),
       sender: 'user',
-      message: inputMessage.trim(),
+      message: messageText.trim(),
       timestamp: new Date().toISOString()
     };
 
@@ -119,215 +109,300 @@ function App() {
     }
   };
 
+  const handleQuickAction = (question) => {
+    setShowChat(true);
+    setTimeout(() => {
+      sendMessage(question);
+    }, 100);
+  };
+
   const formatTimestamp = (timestamp) => {
     return new Date(timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   };
 
-  const quickQuestions = [
-    "What are the eligibility criteria for personal loan?",
-    "What documents do I need?",
-    "How to check my loan application status?",
-    "What are the EMI payment dates?",
-    "How to calculate my loan EMI?"
-  ];
+  if (!showChat) {
+    return (
+      <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
+        <Toaster position="top-center" richColors />
+        
+        {/* Main Landing Interface */}
+        <div className="flex flex-col items-center justify-center min-h-screen px-6 py-8">
+          
+          {/* Header */}
+          <div className="text-center mb-8">
+            <h1 className="text-2xl font-bold text-gray-900 mb-2">NeuGenie</h1>
+          </div>
 
-  const handleQuickQuestion = (question) => {
-    setInputMessage(question);
-    inputRef.current?.focus();
-  };
+          {/* 3D Sphere */}
+          <div className="mb-8">
+            <div className="w-32 h-32 rounded-full bg-gradient-to-br from-purple-100 via-blue-50 to-gray-100 shadow-2xl relative overflow-hidden">
+              <div className="absolute inset-2 rounded-full bg-gradient-to-br from-white/60 via-purple-50/40 to-transparent"></div>
+              <div className="absolute inset-4 rounded-full bg-gradient-to-br from-white/80 via-transparent to-purple-100/30"></div>
+              <div className="absolute top-6 left-8 w-12 h-12 rounded-full bg-gradient-to-br from-white/90 to-transparent blur-sm"></div>
+            </div>
+          </div>
 
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50">
-      <Toaster position="top-right" richColors />
-      
-      {/* Header */}
-      <header className="bg-white border-b border-gray-200 shadow-sm sticky top-0 z-10">
-        <div className="max-w-6xl mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center text-white font-bold text-lg">
-                TN
-              </div>
-              <div>
-                <h1 className="text-xl font-bold text-gray-900">Tata Neu Personal Loan Assistant</h1>
-                <p className="text-sm text-gray-500">Get instant help with your loan queries</p>
+          {/* Personalized Greeting */}
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 mb-2">
+              Hey there,
+            </h2>
+            <p className="text-3xl font-bold text-gray-900 mb-4">
+              How can I help you today?
+            </p>
+          </div>
+
+          {/* Quick Action Cards */}
+          <div className="grid grid-cols-2 gap-4 w-full max-w-md mb-12">
+            <Card 
+              className="bg-white border border-gray-100 shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer"
+              onClick={() => handleQuickAction('What are the eligibility criteria for personal loan?')}
+            >
+              <CardContent className="p-6 text-center">
+                <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <CreditCard className="w-6 h-6 text-blue-600" />
+                </div>
+                <h3 className="font-semibold text-gray-900 mb-2">Eligibility</h3>
+                <p className="text-sm text-gray-600">
+                  Check if you qualify for a personal loan
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card 
+              className="bg-white border border-gray-100 shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer"
+              onClick={() => handleQuickAction('How to calculate my loan EMI?')}
+            >
+              <CardContent className="p-6 text-center">
+                <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <Calculator className="w-6 h-6 text-green-600" />
+                </div>
+                <h3 className="font-semibold text-gray-900 mb-2">EMI Calculator</h3>
+                <p className="text-sm text-gray-600">
+                  Calculate your monthly payments
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card 
+              className="bg-white border border-gray-100 shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer"
+              onClick={() => handleQuickAction('What documents do I need for personal loan?')}
+            >
+              <CardContent className="p-6 text-center">
+                <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <FileText className="w-6 h-6 text-purple-600" />
+                </div>
+                <h3 className="font-semibold text-gray-900 mb-2">Documents</h3>
+                <p className="text-sm text-gray-600">
+                  Required documents list
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card 
+              className="bg-white border border-gray-100 shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer"
+              onClick={() => handleQuickAction('How to check my loan application status?')}
+            >
+              <CardContent className="p-6 text-center">
+                <div className="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <Clock className="w-6 h-6 text-orange-600" />
+                </div>
+                <h3 className="font-semibold text-gray-900 mb-2">Loan Status</h3>
+                <p className="text-sm text-gray-600">
+                  Check application progress
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Trust Badge */}
+          <div className="flex items-center justify-center mb-8">
+            <div className="flex items-center space-x-2 text-sm text-gray-500">
+              <div className="w-2 h-2 bg-red-400 rounded-full"></div>
+              <span>TRUSTED BY 10K+ USERS</span>
+            </div>
+          </div>
+
+          {/* Search Input */}
+          <div className="w-full max-w-md">
+            <div className="relative">
+              <Input
+                ref={inputRef}
+                value={inputMessage}
+                onChange={(e) => setInputMessage(e.target.value)}
+                onKeyPress={(e) => {
+                  if (e.key === 'Enter') {
+                    setShowChat(true);
+                    setTimeout(() => sendMessage(inputMessage), 100);
+                  }
+                }}
+                placeholder="Ask anything"
+                className="w-full h-14 pl-6 pr-16 rounded-full border border-gray-200 text-gray-700 text-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                data-testid="main-search-input"
+              />
+              <div className="absolute right-3 top-1/2 transform -translate-y-1/2 flex space-x-2">
+                <button className="p-2 rounded-full hover:bg-gray-100 transition-colors">
+                  <Mic className="w-5 h-5 text-gray-400" />
+                </button>
+                <button 
+                  onClick={() => {
+                    if (inputMessage.trim()) {
+                      setShowChat(true);
+                      setTimeout(() => sendMessage(inputMessage), 100);
+                    }
+                  }}
+                  className="p-2 rounded-full hover:bg-gray-100 transition-colors"
+                >
+                  <HelpCircle className="w-5 h-5 text-gray-400" />
+                </button>
               </div>
             </div>
-            <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">
-              Online
-            </Badge>
+          </div>
+
+          {/* Footer */}
+          <div className="mt-12 text-center text-xs text-gray-400 max-w-sm">
+            © 2024 Tata Neu. All loan offers are subject to verification and approval by respective lenders.
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Chat Interface
+  return (
+    <div className="min-h-screen bg-white">
+      <Toaster position="top-right" richColors />
+      
+      {/* Chat Header */}
+      <header className="bg-white border-b border-gray-100 sticky top-0 z-10">
+        <div className="flex items-center justify-between p-4">
+          <div className="flex items-center space-x-3">
+            <button 
+              onClick={() => setShowChat(false)}
+              className="p-2 rounded-full hover:bg-gray-100"
+            >
+              <svg className="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
+              <span className="text-white font-bold text-sm">TN</span>
+            </div>
+            <div>
+              <h1 className="font-semibold text-gray-900">Personal Loan Assistant</h1>
+              <p className="text-xs text-gray-500">Online</p>
+            </div>
           </div>
         </div>
       </header>
 
-      <div className="max-w-6xl mx-auto px-4 py-6">
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-          
-          {/* Quick Questions Sidebar */}
-          <div className="lg:col-span-1 space-y-4">
-            <Card className="bg-white/60 backdrop-blur-sm border-0 shadow-sm">
-              <CardContent className="p-4">
-                <h3 className="font-semibold text-gray-900 mb-3">Quick Questions</h3>
-                <div className="space-y-2">
-                  {quickQuestions.map((question, index) => (
-                    <button
-                      key={index}
-                      onClick={() => handleQuickQuestion(question)}
-                      className="w-full text-left p-2 text-sm text-gray-700 hover:bg-blue-50 rounded-lg transition-colors duration-200"
-                    >
-                      {question}
-                    </button>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-            
-            <Card className="bg-white/60 backdrop-blur-sm border-0 shadow-sm">
-              <CardContent className="p-4">
-                <h3 className="font-semibold text-gray-900 mb-3">Need More Help?</h3>
-                <p className="text-sm text-gray-600 mb-3">
-                  For complex queries or personal assistance, contact our support team.
-                </p>
-                <Button 
-                  variant="outline" 
-                  className="w-full text-blue-600 border-blue-200 hover:bg-blue-50"
-                  onClick={() => toast.info('Contact support: customercare@tataneu.com')}
-                >
-                  Contact Support
-                </Button>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Main Chat Area */}
-          <div className="lg:col-span-3">
-            <Card className="h-[600px] bg-white/70 backdrop-blur-sm border-0 shadow-lg">
-              <CardContent className="p-0 h-full flex flex-col">
+      {/* Messages Area */}
+      <ScrollArea className="flex-1 px-4 py-6" style={{height: 'calc(100vh - 140px)'}}>
+        <div className="space-y-4 max-w-2xl mx-auto">
+          {messages.map((msg) => (
+            <div key={msg.id} className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
+              <div className={`flex items-start space-x-2 max-w-[80%] ${
+                msg.sender === 'user' ? 'flex-row-reverse space-x-reverse' : ''
+              }`}>
+                <Avatar className="w-8 h-8 flex-shrink-0">
+                  {msg.sender === 'user' ? (
+                    <AvatarFallback className="bg-blue-500 text-white text-xs">You</AvatarFallback>
+                  ) : (
+                    <AvatarFallback className="bg-purple-500 text-white text-xs">TN</AvatarFallback>
+                  )}
+                </Avatar>
                 
-                {/* Messages Area */}
-                <ScrollArea className="flex-1 p-4">
-                  <div className="space-y-4">
-                    {messages.map((msg) => (
-                      <div key={msg.id} className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
-                        <div className={`flex items-start space-x-2 max-w-[80%] ${
-                          msg.sender === 'user' ? 'flex-row-reverse space-x-reverse' : ''
-                        }`}>
-                          <Avatar className="w-8 h-8 flex-shrink-0">
-                            {msg.sender === 'user' ? (
-                              <>
-                                <AvatarImage src="" />
-                                <AvatarFallback className="bg-blue-600 text-white text-xs">You</AvatarFallback>
-                              </>
-                            ) : (
-                              <>
-                                <AvatarImage src="" />
-                                <AvatarFallback className="bg-indigo-600 text-white text-xs">TN</AvatarFallback>
-                              </>
-                            )}
-                          </Avatar>
-                          
-                          <div className={`rounded-2xl px-4 py-2 ${
-                            msg.sender === 'user' 
-                              ? 'bg-blue-600 text-white ml-2' 
-                              : 'bg-gray-100 text-gray-900 mr-2'
-                          }`}>
-                            <p className="text-sm whitespace-pre-wrap">{msg.message}</p>
-                            <div className="flex items-center justify-between mt-1">
-                              <span className={`text-xs ${
-                                msg.sender === 'user' ? 'text-blue-100' : 'text-gray-500'
-                              }`}>
-                                {formatTimestamp(msg.timestamp)}
-                              </span>
-                              {msg.confidence && (
-                                <Badge variant="secondary" className="ml-2 text-xs">
-                                  {Math.round(msg.confidence * 100)}% match
-                                </Badge>
-                              )}
-                            </div>
-                            
-                            {msg.sources && msg.sources.length > 0 && msg.sender === 'bot' && (
-                              <div className="mt-2 pt-2 border-t border-gray-200">
-                                <p className="text-xs text-gray-500 mb-1">Sources:</p>
-                                <div className="flex flex-wrap gap-1">
-                                  {msg.sources.map((source, index) => (
-                                    <Badge key={index} variant="outline" className="text-xs">
-                                      {source}
-                                    </Badge>
-                                  ))}
-                                </div>
-                              </div>
-                            )}
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                    
-                    {/* Typing Indicator */}
-                    {isTyping && (
-                      <div className="flex justify-start">
-                        <div className="flex items-start space-x-2 max-w-[80%]">
-                          <Avatar className="w-8 h-8 flex-shrink-0">
-                            <AvatarImage src="" />
-                            <AvatarFallback className="bg-indigo-600 text-white text-xs">TN</AvatarFallback>
-                          </Avatar>
-                          <div className="bg-gray-100 rounded-2xl px-4 py-2 mr-2">
-                            <div className="flex space-x-1">
-                              <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{animationDelay: '0ms'}}></div>
-                              <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{animationDelay: '150ms'}}></div>
-                              <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{animationDelay: '300ms'}}></div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
+                <div className={`rounded-2xl px-4 py-3 ${
+                  msg.sender === 'user' 
+                    ? 'bg-blue-500 text-white ml-2' 
+                    : 'bg-gray-100 text-gray-900 mr-2'
+                }`}>
+                  <p className="text-sm whitespace-pre-wrap">{msg.message}</p>
+                  <div className="flex items-center justify-between mt-2">
+                    <span className={`text-xs ${
+                      msg.sender === 'user' ? 'text-blue-100' : 'text-gray-500'
+                    }`}>
+                      {formatTimestamp(msg.timestamp)}
+                    </span>
+                    {msg.confidence && (
+                      <Badge variant="secondary" className="ml-2 text-xs">
+                        {Math.round(msg.confidence * 100)}% match
+                      </Badge>
                     )}
-                    
-                    <div ref={messagesEndRef} />
                   </div>
-                </ScrollArea>
-                
-                <Separator />
-                
-                {/* Input Area */}
-                <div className="p-4">
-                  <form onSubmit={sendMessage} className="flex space-x-2">
-                    <Input
-                      ref={inputRef}
-                      value={inputMessage}
-                      onChange={(e) => setInputMessage(e.target.value)}
-                      placeholder="Ask about loans, eligibility, EMI, documents..."
-                      disabled={isLoading}
-                      className="flex-1 bg-white/80 border-gray-200 focus:border-blue-400 focus:ring-blue-400"
-                      data-testid="chat-input"
-                    />
-                    <Button 
-                      type="submit" 
-                      disabled={isLoading || !inputMessage.trim()}
-                      className="bg-blue-600 hover:bg-blue-700 px-6"
-                      data-testid="send-message-btn"
-                    >
-                      {isLoading ? 'Sending...' : 'Send'}
-                    </Button>
-                  </form>
                   
-                  <div className="mt-2 text-xs text-gray-500 text-center">
-                    This chatbot can help with personal loan queries. For account-specific issues, please contact customer support.
+                  {msg.sources && msg.sources.length > 0 && msg.sender === 'bot' && (
+                    <div className="mt-2 pt-2 border-t border-gray-200">
+                      <p className="text-xs text-gray-500 mb-1">Sources:</p>
+                      <div className="flex flex-wrap gap-1">
+                        {msg.sources.map((source, index) => (
+                          <Badge key={index} variant="outline" className="text-xs">
+                            {source}
+                          </Badge>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          ))}
+          
+          {/* Typing Indicator */}
+          {isTyping && (
+            <div className="flex justify-start">
+              <div className="flex items-start space-x-2 max-w-[80%]">
+                <Avatar className="w-8 h-8 flex-shrink-0">
+                  <AvatarFallback className="bg-purple-500 text-white text-xs">TN</AvatarFallback>
+                </Avatar>
+                <div className="bg-gray-100 rounded-2xl px-4 py-3 mr-2">
+                  <div className="flex space-x-1">
+                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{animationDelay: '0ms'}}></div>
+                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{animationDelay: '150ms'}}></div>
+                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{animationDelay: '300ms'}}></div>
                   </div>
                 </div>
-              </CardContent>
-            </Card>
+              </div>
+            </div>
+          )}
+          
+          <div ref={messagesEndRef} />
+        </div>
+      </ScrollArea>
+      
+      {/* Input Area */}
+      <div className="border-t border-gray-100 p-4">
+        <div className="max-w-2xl mx-auto">
+          <div className="flex space-x-2">
+            <Input
+              ref={inputRef}
+              value={inputMessage}
+              onChange={(e) => setInputMessage(e.target.value)}
+              onKeyPress={(e) => {
+                if (e.key === 'Enter') {
+                  sendMessage(inputMessage);
+                }
+              }}
+              placeholder="Type your message..."
+              disabled={isLoading}
+              className="flex-1 rounded-full border-gray-200"
+              data-testid="chat-input"
+            />
+            <Button 
+              onClick={() => sendMessage(inputMessage)}
+              disabled={isLoading || !inputMessage.trim()}
+              className="rounded-full bg-blue-500 hover:bg-blue-600 px-6"
+              data-testid="send-message-btn"
+            >
+              {isLoading ? 'Sending...' : 'Send'}
+            </Button>
+          </div>
+          
+          <div className="mt-2 text-xs text-gray-500 text-center">
+            This chatbot can help with personal loan queries. For account-specific issues, please contact customer support.
           </div>
         </div>
       </div>
-      
-      {/* Footer */}
-      <footer className="bg-white border-t border-gray-200 mt-8">
-        <div className="max-w-6xl mx-auto px-4 py-6">
-          <div className="text-center text-sm text-gray-500">
-            <p>© 2024 Tata Neu. All loan offers are subject to verification and approval by respective lenders.</p>
-            <p className="mt-1">For support: customercare@tataneu.com | Available 7 AM to 12 AM</p>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }
