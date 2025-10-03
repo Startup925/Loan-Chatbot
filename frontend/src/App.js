@@ -9,6 +9,7 @@ import { Avatar, AvatarImage, AvatarFallback } from './components/ui/avatar';
 import { ScrollArea } from './components/ui/scroll-area';
 import { toast } from 'sonner';
 import { Toaster } from './components/ui/sonner';
+import { Mic, CreditCard, Calculator, FileText, Clock, HelpCircle } from 'lucide-react';
 import axios from 'axios';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
