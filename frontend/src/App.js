@@ -116,6 +116,10 @@ function App() {
     }, 100);
   };
 
+  const formatTimestamp = (timestamp) => {
+    return new Date(timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  };
+
   const formatMessage = (message) => {
     // Replace CTA link tags with clickable buttons
     const ctaLinkRegex = /<cta_link>(.*?)<\/cta_link>/g;
