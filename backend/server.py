@@ -304,7 +304,7 @@ manager = ConnectionManager()
 
 # Initialize LLM Chat
 async def get_llm_chat(session_id: str) -> LlmChat:
-    """Initialize Claude Sonnet 4 chat with system prompt"""
+    """Initialize GPT-4o chat with system prompt"""
     system_prompt = """
 You are a helpful personal loan customer service assistant for Tata Neu platform. Your role is to:
 
@@ -339,10 +339,10 @@ Example response format:
 """
     
     chat = LlmChat(
-        api_key=os.getenv("EMERGENT_LLM_KEY"),
+        api_key=os.getenv("OPENAI_API_KEY"),
         session_id=session_id,
         system_message=system_prompt
-    ).with_model("anthropic", "claude-3-7-sonnet-20250219")
+    ).with_model("openai", "gpt-4o")
     
     return chat
 
