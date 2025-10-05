@@ -352,7 +352,9 @@ function App() {
                     ? 'bg-blue-500 text-white ml-2' 
                     : 'bg-gray-100 text-gray-900 mr-2'
                 }`}>
-                  <p className="text-sm whitespace-pre-wrap">{msg.message}</p>
+                  <div className="text-sm">
+                    {formatMessage(msg.message)}
+                  </div>
                   <div className="flex items-center justify-between mt-2">
                     <span className={`text-xs ${
                       msg.sender === 'user' ? 'text-blue-100' : 'text-gray-500'
