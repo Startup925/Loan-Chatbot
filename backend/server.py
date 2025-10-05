@@ -327,15 +327,15 @@ IMPORTANT GUIDELINES:
 - If unsure, offer to connect with human customer service
 - Focus only on personal loan related queries
 
-MANDATORY CTA: End every response with:
-"Ready to apply? Start your personal loan application: https://www.tataneu.com/v2/personal-loan"
+MANDATORY CTA: End every response with this EXACT format:
+"<cta_link>https://www.tataneu.com/v2/personal-loan</cta_link>"
 
 Example response format:
 "Brief answer to the question with key points.
 • Point 1
 • Point 2
 
-Ready to apply? Start your personal loan application: https://www.tataneu.com/v2/personal-loan"
+<cta_link>https://www.tataneu.com/v2/personal-loan</cta_link>"
 """
     
     chat = LlmChat(
