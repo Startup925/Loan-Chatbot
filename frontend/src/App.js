@@ -116,8 +116,39 @@ function App() {
     }, 100);
   };
 
-  const formatTimestamp = (timestamp) => {
-    return new Date(timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  const formatMessage = (message) => {
+    // Replace CTA link tags with clickable buttons
+    const ctaLinkRegex = /<cta_link>(.*?)<\/cta_link>/g;
+    
+    if (ctaLinkRegex.test(message)) {
+      const parts = message.split(ctaLinkRegex);
+      return (
+        <div>
+          {parts.map((part, index) => {
+            if (part.startsWith('https://www.tataneu.com')) {
+              return (
+                <div key={index} className="mt-3 pt-3 border-t border-gray-200">
+                  <a
+                    href={part}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-colors duration-200"
+                  >
+                    <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5-5 5M6 12h12" />
+                    </svg>
+                    Apply for Personal Loan
+                  </a>
+                </div>
+              );
+            }
+            return <span key={index}>{part}</span>;
+          })}
+        </div>
+      );
+    }
+    
+    return <span className="whitespace-pre-wrap">{message}</span>;
   };
 
   if (!showChat) {
