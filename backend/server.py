@@ -204,10 +204,10 @@ GUARDRAILS = {
         "Queries about products other than personal loans"
     ],
     "fallback_responses": {
-        "out_of_scope": "I can help with personal loan features and eligibility, but I can't provide financial advice. Would you like me to connect you with a customer service expert?",
-        "technical_issue": "I'm having trouble with that request. Would you like me to connect you to a customer service agent?",
-        "frustration": "I understand this might be frustrating. Would you like to speak with a human agent who can better assist you?",
-        "sensitive_data": "For your safety, I can't process personal details here. Please use the secure Tata Neu app or contact customer service directly."
+        "out_of_scope": "I can help with personal loan features and eligibility. Please ask me about loan-related topics.",
+        "technical_issue": "I'm having trouble with that request. Please try asking your question differently.",
+        "frustration": "I understand this might be challenging. Let me try to help you with your loan-related questions.",
+        "sensitive_data": "For your safety, I can't process personal details here. Please use the secure Tata Neu app for personal information."
     }
 }
 
